@@ -1,4 +1,4 @@
-# Computer Vision Tasks: ANN, CNN and VGG
+# Computer Vision Tasks: ANN vs CNN
 
 Section make-up / bonus tasks by **Salah Abdeldaim**.
 
@@ -7,15 +7,14 @@ Section make-up / bonus tasks by **Salah Abdeldaim**.
 1. **Task 1 - ANN:** Build and train an Artificial Neural Network on a ready
    dataset, run experiments to improve the results, and explain the effect
    of every step.
-2. **Task 2 - CNN / VGG:** Build a CNN (and, time permitting, a VGG16
-   transfer-learning model) with the best results we can reach, documenting
-   every experiment.
+2. **Task 2 - CNN:** Build a CNN with the best results we can reach,
+   documenting every experiment. (VGG16 transfer learning was the
+   optional alternative; see the conclusion in notebook 02.)
 
 ## Plan
 
 Both tasks use **Fashion-MNIST** (60,000 training + 10,000 test grayscale
 images, 28x28, 10 clothing classes) so the ANN-vs-CNN comparison is fair.
-VGG16 transfer learning on CIFAR-10 is an optional extra if time allows.
 
 Experiment rule: change **one thing at a time**, choose the best model by
 validation accuracy, and touch the test set only once at the end.
@@ -23,14 +22,9 @@ validation accuracy, and touch the test set only once at the end.
 ## Repository structure
 
 ```text
-notebooks/   Step-by-step notebooks (the deliverables)
-src/         Shared helper code
-scripts/     Data download script
-data/        Downloaded data (not committed to git)
+notebooks/   Step-by-step notebooks (the deliverables, with results)
 results/     Experiment log (one row per experiment)
-figures/     Training curves and confusion matrices
-models/      Saved best models (not committed to git)
-docs/        Step-by-step plan and notes
+scripts/     Data download script
 ```
 
 ## How to run
@@ -45,7 +39,6 @@ Locally, the data can be fetched with:
 
 ```bash
 python scripts/download_data.py            # Fashion-MNIST
-python scripts/download_data.py --cifar    # + CIFAR-10 (for the VGG extra)
 ```
 
 ## Results
