@@ -1,15 +1,13 @@
-"""Download the datasets used in the notebooks.
+"""Download Fashion-MNIST, the dataset used in both notebooks.
 
 Usage:
-    python scripts/download_data.py           # Fashion-MNIST (both tasks)
-    python scripts/download_data.py --cifar   # + CIFAR-10 (optional VGG extra)
+    python scripts/download_data.py
 
 Files land in data/ and are intentionally not committed to git.
 In Google Colab the notebooks use keras.datasets, which downloads the
 same data automatically, so this script is mainly for local inspection.
 """
 
-import argparse
 import pathlib
 import urllib.request
 
@@ -23,7 +21,6 @@ FASHION_FILES = [
     "t10k-labels-idx1-ubyte.gz",
 ]
 FASHION_BASE = "https://storage.googleapis.com/tensorflow/tf-keras-datasets/"
-CIFAR_URL = "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz"
 
 
 def download(url: str, dest: pathlib.Path) -> None:
@@ -37,16 +34,8 @@ def download(url: str, dest: pathlib.Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--cifar", action="store_true",
-                        help="also download CIFAR-10 for the optional VGG extra")
-    args = parser.parse_args()
-
     for name in FASHION_FILES:
         download(FASHION_BASE + name, DATA / "fashion-mnist" / name)
-
-    if args.cifar:
-        download(CIFAR_URL, DATA / "cifar-10-python.tar.gz")
 
 
 if __name__ == "__main__":
