@@ -1,0 +1,1 @@
+task,experiment,change_from_previous,model,epochs,batch_size,learning_rate,optimizer,val_accuracy,val_loss,test_accuracy,train_time,notes
