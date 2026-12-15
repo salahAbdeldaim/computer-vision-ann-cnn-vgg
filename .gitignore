@@ -1,8 +1,7 @@
 # Downloaded data and trained models stay out of git
-data/*
-!data/README.md
-models/*
-!models/.gitkeep
+data/
+*.keras
+*.h5
 
 # Python / Jupyter
 __pycache__/
