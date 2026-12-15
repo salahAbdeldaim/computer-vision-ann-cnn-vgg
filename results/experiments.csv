@@ -1,1 +1,21 @@
 task,experiment,change_from_previous,model,epochs,batch_size,learning_rate,optimizer,val_accuracy,val_loss,test_accuracy,train_time,notes
+1,baseline_128_64,baseline,ANN 128-64,10,32,0.001,adam,0.8988,0.2825,,,mild overfitting
+1,wider_256_128,wider hidden layers,ANN 256-128,10,32,0.001,adam,0.8992,0.2879,,,2x params, no real gain
+1,smaller_64_32,smaller hidden layers,ANN 64-32,10,32,0.001,adam,0.8878,0.3152,,,not enough capacity
+1,lr_0_01,learning rate x10,ANN 128-64,10,32,0.01,adam,0.8764,0.3519,,,steps too large
+1,lr_0_0005,learning rate /2,ANN 128-64,10,32,0.0005,adam,0.9022,0.2786,,,best ANN setting
+1,sgd_lr_0_01,optimizer SGD momentum 0.9,ANN 128-64,10,32,0.01,sgd,0.8954,0.2924,,,close but behind Adam
+1,dropout_0_3,dropout 0.3 from lr 0.0005,ANN 128-64,10,32,0.0005,adam,0.8904,0.2941,,,slowed learning
+1,batch_norm,batch norm from lr 0.0005,ANN 128-64,10,32,0.0005,adam,0.8914,0.3117,,,slowed learning
+1,dropout_bn,dropout + batch norm,ANN 128-64,10,32,0.0005,adam,0.8884,0.3109,,,worst regularization
+1,lr_0_0005_20_epochs,20 epochs,ANN 128-64,20,32,0.0005,adam,0.9022,0.2786,,,best still epoch 9, memorization after
+1,ann_best_final,early stopping, restored epoch 9,ANN 128-64,12,32,0.0005,adam,0.9022,0.2786,0.8857,,final test evaluation, Shirt F1 0.69
+2,cnn_baseline,baseline,CNN 32-64-128 GAP dropout 0.3,10,32,0.001,adam,0.917,0.2338,,,already beats best ANN
+2,augmentation,shift/rotation/zoom,CNN 32-64-128,10,32,0.001,adam,0.8852,0.3261,,,too strong at 10 epochs
+2,wider_filters,filters 64-128-256,CNN 64-128-256,10,32,0.001,adam,0.93,0.1959,,,capacity helps CNN
+2,no_dropout,dropout 0,CNN 32-64-128,10,32,0.001,adam,0.92,0.2206,,,helped at 10 epochs
+2,lr_0_0005,learning rate /2,CNN 32-64-128,10,32,0.0005,adam,0.904,0.2677,,,needs more time
+2,wider_20_epochs,wider + 20 epochs,CNN 64-128-256,20,32,0.001,adam,0.9316,0.1959,,,small gain from time
+2,wider_aug_20_epochs,wider + augmentation 20 epochs,CNN 64-128-256,20,32,0.001,adam,0.9118,0.2524,,,augmentation still harmful
+2,wider_no_dropout_20,wider no dropout 20 epochs,CNN 64-128-256,20,32,0.001,adam,0.9312,0.2111,,,peaked epoch 16, memorization
+2,cnn_best_final,early stopping, restored epoch 14,CNN 64-128-256 dropout 0.3,19,32,0.001,adam,0.9358,0.182,0.9192,,final test evaluation, Shirt F1 0.77
