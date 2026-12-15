@@ -48,12 +48,28 @@ python scripts/download_data.py            # Fashion-MNIST
 python scripts/download_data.py --cifar    # + CIFAR-10 (for the VGG extra)
 ```
 
+## Results
+
+| Task | Best model | Validation accuracy | Test accuracy |
+|---|---|---|---|
+| 1 - ANN | Flatten -> Dense 128 -> Dense 64, Adam lr 0.0005 | 0.9022 | 0.8857 |
+| 2 - CNN | Conv 64-128-256 + global average pooling, dropout 0.3, Adam lr 0.001 | 0.9358 | 0.9192 |
+
+Same dataset, same 55k/5k/10k split, test set used once at the end of
+each task. The CNN beats the ANN by 3.35 test points because it
+preserves the spatial structure of the image instead of flattening it.
+Weakest class in both tasks is Shirt (F1 0.69 ANN -> 0.77 CNN),
+confused with T-shirt/top, Pullover and Coat.
+
+Full experiment tables and conclusions are inside the notebooks;
+`results/experiments.csv` logs every run.
+
 ## Status
 
 - [x] Step 0: Repository, folders, data download script
-- [ ] Step 1: Explore the data (notebook 01)
-- [ ] Step 2: ANN baseline
-- [ ] Step 3: ANN experiments
-- [ ] Step 4: CNN baseline
-- [ ] Step 5: CNN experiments
-- [ ] Step 6: Final evaluation and conclusions
+- [x] Step 1: Explore the data (notebook 01)
+- [x] Step 2: ANN baseline
+- [x] Step 3: ANN experiments
+- [x] Step 4: CNN baseline
+- [x] Step 5: CNN experiments
+- [x] Step 6: Final evaluation and conclusions
